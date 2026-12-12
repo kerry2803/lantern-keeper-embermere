@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Episode One: The Lantern Keeper of Embermere</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #07131c;
+    font-family: Georgia, "Times New Roman", serif;
+    overscroll-behavior: contain;
+  }
+  #stage {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+             max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background:
+      radial-gradient(1100px 620px at 38% 42%, #12303a 0%, #0a1f2b 55%, #050f17 100%);
+  }
+  #game {
+    display: block; width: min(1280px, 100%); aspect-ratio: 1280 / 800;
+    max-height: 100%; border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(240,199,110,.28);
+    touch-action: manipulation; cursor: pointer;
+  }
+  #toolbar {
+    position: fixed; right: max(18px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom)); display: flex; gap: 8px;
+    opacity: 0; transition: opacity .18s ease;
+  }
+  #toolbar:hover, #toolbar:focus-within { opacity: 1; }
+  #toolbar button {
+    font: 600 14px/1.2 Georgia, serif; color: #ffe9b8; background: rgba(16,42,52,.92);
+    border: 1px solid rgba(240,199,110,.55); border-radius: 999px; padding: 9px 16px;
+    cursor: pointer; min-width: 0;
+  }
+  #toolbar button:hover, #toolbar button:focus-visible { background: #1b4a56; outline: 2px solid #f0c76e; }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) { #game { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="The Lantern Keeper of Embermere: guide Wren through eight foggy hedge mazes to the golden exit door. Move with WASD or arrow keys, or click a path. Space swings the hedge hammer."></canvas>
+</main>
+<nav id="toolbar" aria-label="Game controls">
+  <button id="btn-sound" type="button">Sound: on</button>
+  <button id="btn-restart" type="button">Restart level</button>
+  <button id="btn-pause" type="button">Pause</button>
+</nav>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
